@@ -1,0 +1,180 @@
+// Fonts
+@import url('https://fonts.googleapis.com/css?family=Nunito');
+
+// Variables
+@import 'variables';
+
+// Bootstrap
+@import '~bootstrap/scss/bootstrap';
+
+// Custom Styles
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: $primary !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.movie-item {
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+        border-radius: 8px;
+
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+
+            .card-img-top {
+                opacity: 0.8;
+                transform: scale(1.05);
+            }
+        }
+    }
+
+    .card-img-top {
+        height: 400px;
+        object-fit: cover;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .card-body {
+        position: relative;
+        z-index: 2;
+        background: linear-gradient(to bottom, transparent, #000);
+    }
+}
+
+.btn-primary {
+    background-color: $primary;
+    border-color: $primary;
+    font-weight: 600;
+
+    &:hover {
+        background-color: darken($primary, 10%);
+        border-color: darken($primary, 10%);
+    }
+}
+
+// Lazy loading transition
+img.lazy-load {
+    opacity: 0;
+    transition: opacity 0.5s ease-in;
+}
+
+img:not(.lazy-load) {
+    opacity: 1;
+}
+
+// Form styles
+.form-control {
+    background-color: #333;
+    border-color: #444;
+    color: #fff;
+
+    &:focus {
+        background-color: #444;
+        border-color: $primary;
+        color: #fff;
+        box-shadow: none;
+    }
+}
+
+.input-group-text {
+    background-color: #333;
+    border-color: #444;
+    color: #fff;
+}
+
+// Animations
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+}
+
+// Login Page Specifics
+.login-container {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    background: rgba(31, 31, 31, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    overflow: hidden;
+    padding: 2rem;
+
+    .card-header {
+        background: transparent;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-align: center;
+        color: $primary;
+        margin-bottom: 1.5rem;
+    }
+}
+
+// Form styles overrides
+.form-control {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid #444;
+    color: #fff;
+    border-radius: 5px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+
+    &:focus {
+        background-color: rgba(0, 0, 0, 0.5);
+        border-color: $primary;
+        color: #fff;
+        box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+        transform: scale(1.02);
+    }
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, $primary, darken($primary, 10%));
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba($primary, 0.4);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
