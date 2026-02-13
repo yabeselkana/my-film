@@ -25,4 +25,14 @@ class HomeController extends Controller
     {
         return view('home');
     }
+
+    /**
+     * Redirect to home.
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function redirectToHome()
+    {
+        return redirect()->route('home');
+    }
 }
